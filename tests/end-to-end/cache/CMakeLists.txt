@@ -16,5 +16,11 @@ add_bats_tests(prefetch.bats)
 add_bats_tests(ossstats.bats PROPERTIES TIMEOUT 600 LABELS slow)
 add_bats_tests(purge.bats PROPERTIES TIMEOUT 600 LABELS slow)
 
+# A preload library which fails allocations of blocks, for ram.bats
+add_library(failalloc SHARED failalloc.cc)
+target_link_libraries(failalloc ${CMAKE_DL_LIBS})
+add_bats_tests(ram.bats PROPERTIES
+  ENVIRONMENT "FAILALLOC=$<TARGET_FILE:failalloc>")
+
 add_bats_tests(restart.bats)
 add_bats_tests(spaces.bats)
