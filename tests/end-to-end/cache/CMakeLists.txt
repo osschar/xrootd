@@ -13,8 +13,15 @@ add_bats_tests(http.bats)
 add_bats_tests(prefetch.bats)
 add_bats_tests(ossstats.bats)
 add_bats_tests(purge.bats)
+add_bats_tests(ram.bats)
 add_bats_tests(restart.bats)
 add_bats_tests(spaces.bats)
+
+# A preload library which fails allocations of blocks, for ram.bats
+add_library(failalloc SHARED failalloc.cc)
+target_link_libraries(failalloc ${CMAKE_DL_LIBS})
+set_property(TEST end-to-end.cache.ram APPEND PROPERTY
+  ENVIRONMENT "FAILALLOC=$<TARGET_FILE:failalloc>")
 
 # The purge runs each 60 s, and the test must wait for it.
 set_tests_properties(end-to-end.cache.purge PROPERTIES TIMEOUT 600 LABELS slow)
